@@ -6,12 +6,12 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 # ==========================================
 # CONFIG
 # ==========================================
-# SRC_ROOT = "data/BraTSData"
-# DST_ROOT = "data/BraTS_MMSeg"
-# MODALITIES = ["flair", "t1", "t1ce", "t2"]
-SRC_ROOT = "data/simpledata"
-DST_ROOT = "data/simpledata_MMSeg"
-MODALITIES = ["flair",]
+SRC_ROOT = "data/BraTSData"
+DST_ROOT = "data/BraTS_MMSeg"
+MODALITIES = ["flair", "t1", "t1ce", "t2"]
+# SRC_ROOT = "data/simpledata"
+# DST_ROOT = "data/simpledata_MMSeg"
+# MODALITIES = ["flair",]
 TRAIN_SPLIT = 0.8
 MAX_WORKERS = 16  # number of parallel threads (adjust based on CPU cores)
 

@@ -27,7 +27,7 @@ from seg.configs.m2ov_train.train_brats_mask2former_classification import get_br
 # ----------------------------------------------------------
 # Inference settings
 # ----------------------------------------------------------
-checkpoint_path = "H:/OMG-Seg/InferenceModel/best_mIoU_epoch_2.pth"
+checkpoint_path = "H:/OMG-Seg/InferenceModel/best_mIoU_epoch_20.pth"
 test_path = "flair_train_TUMOR_00000_59.jpg"  # file or folder
 output_dir = "H:/OMG-Seg/predictions_combined/"
 os.makedirs(output_dir, exist_ok=True)

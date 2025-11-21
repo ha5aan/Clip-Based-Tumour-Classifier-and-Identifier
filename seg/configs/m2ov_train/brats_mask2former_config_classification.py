@@ -151,7 +151,7 @@ def get_brats_mask2former_cls_config():
         # 📁 DATASET
         # ===================================
         dataset_type='CustomDatasetCls',
-        data_root='H:/OMG-Seg/data/BraTS_MMSeg/',
+        data_root='H:/OMG-Seg/data/BraTS_MMSeg_SAMPLED/',
 
         train_dataloader=dict(
             batch_size=4,
@@ -161,12 +161,12 @@ def get_brats_mask2former_cls_config():
             pin_memory=True,
             dataset=dict(
                 type='CustomDatasetCls',
-                data_root='H:/OMG-Seg/data/BraTS_MMSeg/',
+                data_root='H:/OMG-Seg/data/BraTS_MMSeg_SAMPLED/',
                 data_prefix=dict(
                     img_path='images/train',
                     seg_map_path='annotations/train',
                 ),
-                labels_csv='H:/OMG-Seg/data/simpledata_MMSeg/labels.csv',
+                labels_csv='H:/OMG-Seg/data/BraTS_MMSeg_SAMPLED/labels.csv',
                 pipeline=[
                     dict(type='LoadImageFromFile'),
                     dict(type='LoadAnnotations', reduce_zero_label=False),
@@ -178,7 +178,7 @@ def get_brats_mask2former_cls_config():
                     classes=('background', 'tumor'),
                     palette=[[0, 0, 0], [255, 0, 0]],
                 ),
-                #   max_samples=20000,
+                    # max_samples=10000,
             ),
             sampler=dict(type='DefaultSampler', shuffle=True),
         ),
@@ -188,12 +188,12 @@ def get_brats_mask2former_cls_config():
             num_workers=4,
             dataset=dict(
                 type='CustomDatasetCls',
-                data_root='H:/OMG-Seg/data/BraTS_MMSeg/',
+                data_root='H:/OMG-Seg/data/BraTS_MMSeg_SAMPLED/',
                 data_prefix=dict(
                     img_path='images/val',
                     seg_map_path='annotations/val',
                 ),
-                labels_csv='H:/OMG-Seg/data/simpledata_MMSeg/labels.csv',
+                labels_csv='H:/OMG-Seg/data/BraTS_MMSeg_SAMPLED/labels.csv',
                 pipeline=[
                     dict(type='LoadImageFromFile'),
                     dict(type='LoadAnnotations', reduce_zero_label=False),
@@ -204,7 +204,7 @@ def get_brats_mask2former_cls_config():
                     classes=('background', 'tumor'),
                     palette=[[0, 0, 0], [255, 0, 0]],
                 ),
-                #   max_samples=5000,
+                    # max_samples=2500,
             ),
             sampler=dict(type='DefaultSampler', shuffle=False),
         ),
@@ -226,7 +226,7 @@ def get_brats_mask2former_cls_config():
         # ===================================
         # 🧾 TRAINING SETTINGS
         # ===================================
-        train_cfg=dict(by_epoch=True, max_epochs=5, val_interval=1),
+        train_cfg=dict(by_epoch=True, max_epochs=20, val_interval=1),
 
         default_hooks=dict(
             checkpoint=dict(type='CheckpointHook', interval=1, max_keep_ckpts=3, save_best='mIoU'),
